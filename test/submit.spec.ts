@@ -464,7 +464,7 @@ describe("the static site still resolves", () => {
     // a flattened or half-copied tree breaks every image on the site.
     for (const asset of [
       "/assets/logia-icon.png",
-      "/assets/founder.jpg",
+      "/assets/founders/ekaterina-gasparian.jpg",
       "/assets/shots/beginner.jpg",
       "/assets/team/ru.jpg",
       "/assets/team/principal-eng.jpg",

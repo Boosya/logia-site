@@ -1,7 +1,7 @@
 # Team portraits — generation briefs
 
 The Team page renders one card per person below. Generate a portrait for each, save it with the
-**exact filename** shown, and drop it in this folder (`assets/team/`). Cards show a clean initials
+**exact filename** shown, and drop it in `public/assets/team/`. Cards show a clean initials
 placeholder until the file exists, so the page works before every portrait is in.
 
 **Global style — keep them casual and consistent, like real people at a small startup:**
@@ -12,7 +12,7 @@ placeholder until the file exists, so the page works before every portrait is in
 Append each person's line below to that global style.
 
 > These are the AI specialists ("agents") that write, translate, and build Logia's books, presented as a
-> small studio crew. Rename anyone you like and update `team.html` + the filename to match.
+> small studio crew. Rename anyone you like and update `public/team.html` + the filename to match.
 
 ---
 
@@ -45,7 +45,8 @@ Append each person's line below to that global style.
 
 ---
 
-## Founder photo
+## Founder photos
 
-Drop your photo as **`assets/founder.jpg`** (portrait or square) — it renders on the About page. Any warm,
+The co-founders' photos are **`public/assets/founders/ekaterina-gasparian.jpg`** and **`public/assets/founders/ruben-gasparian.jpg`**
+(portrait or square) — they render on the About page. Any warm,
 natural headshot works; use the casual style above if you want it to match the team.
