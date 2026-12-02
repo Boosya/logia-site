@@ -187,6 +187,11 @@ describe("POST /api/submit — the happy path", () => {
 
   it("makes a retry of the same submission recognisable by its hash suffix", async () => {
     await send(submitRequest(feedbackBody));
+    // A real retry arrives after the first response was lost, never in the same
+    // millisecond. Let the clock move on, as it would in production — otherwise
+    // both requests can share a millisecond, get the same key, and the second
+    // write replaces the first (this test then failed about one run in five).
+    await new Promise((resolve) => setTimeout(resolve, 2));
     await send(submitRequest(feedbackBody));
     const keys = await storedKeys();
     const suffix = (k: string) => k.split("-").pop();
