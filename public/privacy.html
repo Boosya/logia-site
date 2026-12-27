@@ -23,7 +23,7 @@
 
     <main class="doc">
         <h1>Privacy Policy</h1>
-        <p class="muted">Last updated: 1 September 2026</p>
+        <p class="muted">Last updated: 27 December 2026</p>
 
         <p>
             Logia is built to keep your data on your device. This policy explains exactly what is collected, what isn't, and who has access to what. If anything here is unclear, email <a href="mailto:ekaterina@logia.page">us</a>.
@@ -44,6 +44,9 @@
         </p>
         <p>
             If your iPhone has iCloud Backup switched on, these files are included in your device's normal encrypted Apple backup, like any other app's data. That is what lets your vocabulary and progress return if you reinstall Logia or set up a new phone. The backup is between you and Apple; we have no access to it and no way to read it. If you delete the app and have no iCloud backup, this data is gone for good.
+        </p>
+        <p>
+            On Android, Logia uses Google's Auto Backup. If backup is on, your vocabulary and progress are backed up to your Google account, so they return if you reinstall Logia or set up a new phone. Downloaded books are left out of both the backup and any transfer to a new device. The backup is between you and Google; we have no access to it and no way to read it. If you delete the app and have no Google backup, this data is gone for good.
         </p>
 
         <h2>Downloading books</h2>
@@ -88,16 +91,17 @@
             <li>Your name, email, or any identifier that could be tied back to you — an email you type into a form is sent to us directly, never to the analytics provider</li>
             <li>Anything you read, type, or report. When you send a word report, analytics records only <em>that</em> a report happened and in which language — never the word, the book, or what you wrote</li>
             <li>Your IP address (TelemetryDeck does not store it)</li>
-            <li>Advertising or marketing identifiers (no IDFA, no cookies)</li>
+            <li>Advertising or marketing identifiers (no IDFA, no Android advertising ID, no cookies)</li>
         </ul>
         <p>
-            TelemetryDeck assigns a one-way hashed identifier per app install so that repeat sessions from the same install can be counted as one user, but this identifier cannot be reversed into anything that identifies you. It is derived from Apple's per-vendor device identifier, hashed with a salt on your device <em>before</em> anything is sent — the identifier itself never leaves your phone. You can read TelemetryDeck's own privacy policy at <a href="https://telemetrydeck.com/privacy" rel="noopener">telemetrydeck.com/privacy</a>.
+            TelemetryDeck assigns a one-way hashed identifier per app install so that repeat sessions from the same install can be counted as one user, but this identifier cannot be reversed into anything that identifies you. On iPhone it is derived from Apple's per-vendor device identifier; on Android it is a random identifier that the app creates the first time it opens and keeps on your device. Either way it is hashed with a salt on your device <em>before</em> anything is sent — the identifier itself never leaves your phone. You can read TelemetryDeck's own privacy policy at <a href="https://telemetrydeck.com/privacy" rel="noopener">telemetrydeck.com/privacy</a>.
         </p>
 
         <h3>Technical context sent with every event</h3>
         <p>
-            Alongside each event above, the analytics library attaches a standard set of technical details about the device and the app. We do not choose these individually and there is no way to switch them off short of turning analytics off entirely, so they are listed here in full:
+            Alongside each event above, the analytics library attaches a standard set of technical details about the device and the app. We do not choose these individually and there is no way to switch them off short of turning analytics off entirely, so they are listed here in full. The two platforms' libraries differ slightly.
         </p>
+        <p><strong>On iPhone:</strong></p>
         <ul>
             <li>Device model, operating system version, processor architecture, screen size and scale, and screen orientation</li>
             <li>Your time zone, language, region and whether you use light or dark mode</li>
@@ -105,21 +109,36 @@
             <li>Counts describing how often the app has been used — the date of the first session, the number of sessions, and how many distinct days it has been opened</li>
             <li><strong>System accessibility display settings:</strong> reduce motion, bold text, invert colours, darker system colours, reduce transparency, differentiate without colour, and your preferred text size</li>
         </ul>
+        <p><strong>On Android:</strong></p>
+        <ul>
+            <li>Device brand and model, including the manufacturer's model codes, operating system version, processor architecture, screen resolution and density, and screen orientation</li>
+            <li>Your time zone, language, region and locale, whether you use light or dark mode, and whether your language is written left to right or right to left</li>
+            <li>The Logia version and build number, the analytics library's own name and version, and whether the app was installed by an app store or sideloaded</li>
+            <li>The hour, day, week, month and quarter of each event, and whether it falls on a weekend</li>
+            <li>Counts describing how often the app has been used — the date of the first session, whether this is a new install, the number of sessions, how many distinct days it has been opened (in total and in the last month), and how long sessions last on average and how long the previous one lasted</li>
+            <li><strong>System accessibility display settings:</strong> text size, font weight adjustment, bold text, invert colours, darker system colours, reduce motion, reduce transparency, and differentiate without colour</li>
+        </ul>
         <p>
-            We want to be direct about that last line, because it is the one that could matter to you. These are display preferences, not health information, and Logia does not ask about or store anything about your health or abilities. But some of them are settings a person may turn on because of a disability, and you deserve to know they are sent rather than find out later. They are never linked to you, never used to build a profile, and never shared or sold. If you would rather none of it were sent, the switch below turns off analytics completely — including everything in this list.
+            We want to be direct about the accessibility settings, because they are the part that could matter to you. These are display preferences, not health information, and Logia does not ask about or store anything about your health or abilities. But some of them are settings a person may turn on because of a disability, and you deserve to know they are sent rather than find out later. They are never linked to you, never used to build a profile, and never shared or sold. If you would rather none of it were sent, the switch below turns off analytics completely — including everything in this list.
         </p>
 
         <h2>How to turn analytics off</h2>
         <p>
-            Open <strong>Settings → Help improve Logia</strong> in the app and switch it off. Analytics are on by default; the switch is a real kill switch, not a preference we consult later. Switching it off stops everything on the spot — events stop at the source and the analytics SDK is shut down immediately, so not even the session pings it sends on its own continue. Open the app again with the switch off and it is never started at all.
+            Open <strong>Settings → Help improve Logia</strong> in the app and switch it off. Analytics are on by default; the switch is a real kill switch, not a preference we consult later. Switching it off stops analytics on the spot: one last event is sent, recording only that analytics were switched off, and after that nothing — not even the session pings the analytics library sends on its own. The library is shut down a second or two later, once that last event has gone. Open the app again with the switch off and it is never started at all. This works the same on iPhone and Android.
         </p>
 
         <h2>Subscriptions and payment</h2>
         <p>
-            Logia's subscription is sold through Apple's In-App Purchase system. Apple handles the entire transaction: <strong>we never see or receive your card details, billing address, or Apple Account</strong>. Apple's own privacy policy governs the payment.
+            On the App Store, Logia's subscription is sold through Apple's In-App Purchase system. Apple handles the entire transaction: <strong>we never see or receive your card details, billing address, or Apple Account</strong>. Apple's own privacy policy governs the payment. On Google Play, it is sold through Google Play Billing instead: Google handles the transaction, <strong>we never see or receive your card details</strong>, and Google's own privacy policy governs the payment.
         </p>
         <p>
-            All Logia receives is the answer to a single yes/no question, checked on your device — does this device have an active subscription? That check decides whether the full library is unlocked. There is no purchase history, no receipt, and no subscriber list held by us. The anonymous analytics described above <em>do</em> record that a subscription started, lapsed or was restored, and which plan it was — never the price you paid, never a receipt, and never anything that identifies you. Apple provides us with aggregate, anonymous sales reports, which cannot identify individual buyers.
+            For an App Store subscription, all Logia receives is the answer to a single yes/no question, checked on your device — does this device have an active subscription? That check decides whether the full library is unlocked. There is no purchase history, no receipt, and no subscriber list held by us. Apple provides us with aggregate, anonymous sales reports, which cannot identify individual buyers.
+        </p>
+        <p>
+            For a Google Play subscription, Google shares a record of each order with us, including an order number, the date, the plan, the price and the country. We never see your card details, and we use these records only for accounting and refunds.
+        </p>
+        <p>
+            On both iPhone and Android, the anonymous analytics described above <em>do</em> record what happens when you subscribe: that a purchase was started, completed, cancelled, left pending, failed or restored, and that a subscription began or lapsed — along with which plan it was, the book you were reading, the screen you subscribed from, and whether a free trial applied. They never record the price you paid, a receipt, or anything that identifies you.
         </p>
 
         <h2>This website</h2>
@@ -131,6 +150,9 @@
         <dl class="policy">
             <dt>Apple</dt>
             <dd>If you installed Logia via the App Store or TestFlight, Apple receives standard install and crash data on Logia's behalf. See <a href="https://www.apple.com/legal/privacy/" rel="noopener">apple.com/legal/privacy</a>.</dd>
+
+            <dt>Google</dt>
+            <dd>If you subscribe on Android, Google processes the purchase through Google Play Billing, under Google's own terms and privacy policy. See <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</dd>
 
             <dt>TelemetryDeck</dt>
             <dd>Anonymous product analytics as described above. See <a href="https://telemetrydeck.com/privacy" rel="noopener">telemetrydeck.com/privacy</a>.</dd>
